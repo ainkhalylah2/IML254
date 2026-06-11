@@ -1,0 +1,951 @@
+
+
+/* header*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f3d3bf; /* Warna latar belakang gelap */
+    color: #520b0b;
+    padding: 15px 40px;
+    position: fixed; /* Sentiasa melekat di atas bila skrin di-scroll */
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(82, 11, 11, 0.15);
+}
+
+
+.nav-links {
+    display: flex;
+    list-style: none; /* Buang bullet point */
+}
+
+.nav-links li {
+    padding: 0 15px;
+}
+
+.nav-links a {
+    color: #741111;
+    text-decoration: none; /* Buang garisan bawah tulisan */
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: color 0.3s ease; /* Kesan smooth bila lalu tetikus */
+}
+
+/* Kesan bila tetikus lalu (Hover) & Menu Aktif */
+.nav-links a:hover, 
+.nav-links a.active {
+    color: #d844a2; /* Tukar warna jadi biru cair */
+}
+
+body {
+    padding-top: 10px; /* Tambah padding ini pada body supaya kandungan web di bawah tidak tertutup oleh navbar yang 'fixed' */
+    background-color: #f4ece1;
+}
+
+/* 1. Memastikan keseluruhan seksyen mengambil ruang penuh dan center */
+.logo-section {
+    width: 100%;
+    display: flex;
+    justify-content: center; /* Center secara mendatar (kiri-kanan) */
+    align-items: center;     /* Center secara menegak jika ada tinggi tetap */
+    padding-top: 30px;       /* Jarak dari navbar atas */
+}
+
+/* 2. Mengatur susunan di dalam container logo */
+.logo-container {
+    display: flex;
+    flex-direction: column;  /* Susun gambar di atas, teks di bawah */
+    align-items: center;     /* Paksa kedua-duanya (img & h1) duduk center */
+    text-align: center;      /* Memastikan teks h1 juga center */
+}
+
+/* 3. Gaya gambar logo */
+.logo-grafik {
+    width: 200px;            /* Kawal saiz logo di sini */
+    height: auto;
+    margin-top: 25px
+}
+
+.logo-container h1 {
+    font-family: 'Georgia' , cursive;
+    font-size: 40px;
+    font-weight: 300;
+    color: #520b0b;          /* Warna maroon pekat anda */
+    margin-top: 15px;            
+}
+
+/* Container luar sub-bar */
+.sub-bar-container {
+    width: 100%;
+    background-color: #f4ece1; /* Warna krim */
+    border-top: 1px solid #520b0b; /* Garisan maroon atas */
+    border-bottom: 1px solid #520b0b; /* Garisan maroon bawah */
+}
+
+/* Kotak sub-bar flexbox */
+.sub-bar {
+    display: flex;
+    justify-content: space-between; /* Tolak satu ke kiri, satu ke kanan */
+    align-items: center;
+    width: 100%;
+    max-width: 100%; /* Memenuhi skrin */
+    color: #520b0b;
+    font-family: 'Georgia', serif;
+    font-size: 13px;
+}
+
+.sub-bar-kiri a {
+    color: #520b0b;
+    text-decoration: none;
+    font-style: italic;
+    padding: 10px 20px;
+    border-right: 1px solid #520b0b;
+}
+
+/* Gaya bahagian kanan (Social Media) */
+.sub-bar-kanan {
+    padding: 10px 20px;
+    border-left: 1px solid #520b0b; /* Garisan pembagi menegak di kanan */
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Jarak antara ikon sosmed */
+}
+
+.sub-bar-kanan span {
+    font-size: 12px;
+    margin-right: 5px;
+}
+
+.sub-bar-kanan a {
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* Mengemaskan peralihan ke 3 kotak di bawahnya supaya rapat cantik */
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr; 
+    min-height: 250px;
+    width: 100%;
+    /* Pastikan tiada margin atas supaya kotak melekat rapat dengan sub-bar */
+    margin-top: 0; 
+    align-items: center;
+}
+
+/* Gaya Asas untuk Setiap Kotak */
+.kotak {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+/* LAJUR TENGAH: Tempat Teks & Butang */
+.lajur-tengah {
+    background-color: #f4ece1; /* Latar belakang krim lembut */
+    text-align: center;
+    color: #520b0b;
+}
+
+.lajur-kiri, .lajur-kanan {
+    background-color: #333; 
+    padding: 0; 
+    overflow: hidden;
+    display: flex; /* Membantu menyusun gambar di tengah kotak */
+    align-items: center;
+    justify-content: center;
+}
+
+.gambar-produk {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* --- REKA BENTUK ELEMEN DALAM KOTAK TENGAH --- */
+.tulisan-berangkai {
+    font-family: 'Georgia', serif; /* Boleh ganti dengan font cursive idaman anda */
+    font-size: 38px;
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+.penerangan {
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 380px;
+    margin-bottom: 30px;
+}
+
+.butang-kedai {
+    background-color: #520b0b; /* Warna maroon */
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+    text-decoration:  none;
+    display: inline-block;
+}
+
+.butang-kedai:hover {
+    background-color: #310404; /* Gelap sedikit bila ditunjuk tetikus */
+}
+
+/* --- RESPONSIVE DESIGN (AUTOMATIK SUSUN KE BAWAH BILA BUKA DI TELEFON) --- */
+@media (max-width: 768px) {
+    .hero-grid {
+        grid-template-columns: 1fr; /* Menukar kepada susunan 1 lajur menegak */
+    }
+    .lajur-kiri, .lajur-kanan {
+        height: 220px; /* Memberi ketinggian tetap pada gambar supaya tidak hilang di mobile */
+    }
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+}
+.gallery-track {
+    padding-top: 20px;
+    display: flex;
+    width: max-content;
+    gap: 15px; /* Spacing between your images */
+    padding-right: 15px; /* Keeps spacing consistent when looping */
+    animation: scrollGallery 20s linear infinite;
+}
+
+.gallery-track img {
+    width: 250px;       /* Change this to make images larger or smaller */
+    height: 250px;      /* Forces them to be perfect squares */
+    object-fit: cover;  /* Prevents your photos from looking squished */
+    border-radius: 4px; /* Optional: adds a soft corner to the photos */
+    object-fit: cover;
+} 
+
+/* Pauses the movement beautifully when someone hovers their mouse over a photo */
+.gallery-track:hover {
+    animation-play-state: paused;
+}
+
+/* The math driving the smooth infinite loop */
+@keyframes scrollGallery {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        /* Moves exactly halfway (the length of the first 5 images) then resets instantly */
+        transform: translateX(-50%); 
+    }
+}
+/* Container that organizes cards into a 3-column layout */
+.portal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 equal columns */
+  gap: 20px; /* Spacing between the boxes */
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+/* Removes default link decorations (underlines/blue text) */
+.card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+/* Base Card Design */
+.card {
+  background-color: #ffffff;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Subtle hover animation to show it's clickable */
+.card-link:hover .card {
+  transform: translateY(-4px); /* Lifts the card slightly */
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Purple Top Header */
+.card-header {
+  background-color: #5a0e18; /* Deep corporate purple */
+  color: #ffffff;
+  padding: 12px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Image Wrapper */
+.card-image {
+  width: 100%;
+  height: 200px; /* Forces uniform height for all images */
+  overflow: hidden;
+}
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Prevents stretching */
+}
+
+/* Caption Text below image */
+.card-footer {
+  padding: 12px;
+  text-align: center;
+  font-size: 14px;
+  color: #4a4a4a;
+  background-color: #ffffff;
+}
+
+
+<!-- 1. Family Icon -->
+<div class="card-header">
+  <i class="fa-solid fa-house-chimney-user"></i> FAMILY
+</div>
+
+<!-- 2. Education Icon -->
+<div class="card-header">
+  <i class="fa-solid fa-graduation-cap"></i> EDUCATION
+</div>
+
+<!-- 3. Experience Icon -->
+<div class="card-header">
+  <i class="fa-solid fa-briefcase"></i> EXPERIENCE
+</div>
+
+<!-- 4. Hobby Icon -->
+<div class="card-header">
+  <i class="fa-solid fa-gamepad"></i> HOBBY
+</div>
+
+<!-- 5. Friends Icon -->
+<div class="card-header">
+  <i class="fa-solid fa-users"></i> FRIENDS
+</div>
+
+/* Container Biodata */
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.profile-table {
+  margin-top: 50px;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.profile-card {
+  width: 100%; /* Menjadikan ia penuh 100% skrin */
+  vertical-align: middle;
+  padding: 60px;
+  background-color: #e4d7bb;
+  color: #b72452;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.badge-wrapper {
+  text-align: right;
+  margin-top: 15px;
+  margin-bottom: -20px;
+}
+
+.profile-badge {
+  border: 1px solid #3b2b07;
+  border-radius: 100%;
+  padding: 15px 10px;
+  font-size: 10px;
+  display: inline-block;
+  font-family: sans-serif;
+  letter-spacing: 1px;
+}
+.profile-title {
+  font-size: 100px;
+  font-family: "Brush Script MT", Cursive;
+  font-weight: bold;
+  color: #463205;
+  margin: 20px 0 30px 0;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.profile-point{
+  font-size: 15px;
+  font-weight: normal;
+  color: #463205;
+  margin: 20px 0 30px 0;
+  line-height: 1.1;
+  text-align: center;
+}
+/* Tetapan Utama Jadual */
+.layout-table {
+  width: 85%;
+  margin: 40px auto;
+  background-color: #f4f0e6;
+  border-collapse: collapse;
+  font-family: 'Georgia', serif;
+  box-sizing: border-box;
+}
+
+/* 1. KOTAK BESAR (VIDEO) - Diperluaskan kepada 70% lebar */
+.video-container-cell {
+  width: 70%; 
+  padding: 30px; /* Dikurangkan sedikit supaya video kelihatan lebih besar */
+  vertical-align: middle;
+  line-height: 0;
+}
+
+.biodata-video {
+  width: 100%;
+  height: auto;
+  display: block;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Efek bayang lembut seperti lakaran kotak */
+}
+
+/* 2. KOTAK KECIL (ARTIKEL) - Dikecilkan kepada 30% lebar */
+.article-sidebar-cell {
+  width: 30%; 
+  vertical-align: top; /* Ditukar ke 'top' supaya susunan teks bermula dari atas seperti Recent Articles */
+  padding: 40px 30px;
+  background-color: #eee7dc;
+  color: #4a5447;
+  box-sizing: border-box;
+  position: relative;
+  border-left: 1px solid #dcd5c9; /* Garisan pemisah antara video dan teks */
+}
+
+/* Bahagian Lencana Nama */
+.badge-wrapper {
+  text-align: right;
+  margin-bottom: 10px;
+}
+
+
+/* Tajuk (H2) */
+.profile-title {
+  font-size: 28px; /* Dikecilkan sedikit daripada 48px supaya muat di dalam kotak 30% */
+  font-weight: normal;
+  color: #4a5447;
+  margin: 10px 0 20px 0;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* Perenggan Teks (P) */
+.profile-text {
+  font-size: 13px; /* Dikecilkan sedikit untuk kesesuaian ruangan sidebar */
+  line-height: 1.6;
+  margin-bottom: 20px;
+  font-family: sans-serif;
+  color: #6b7568;
+}
+
+.spacing-large {
+  margin-bottom: 40px;
+}
+
+.text-italic {
+  font-style: italic;
+}
+/* Container Utama */
+.approach-section {
+  width: 80%;
+  margin: 60px auto;
+  font-family: 'Garamond', serif;
+  font-weight: bold;
+  background-color: #f9f9f9; /* Warna latar belakang cerah */
+  padding: 40px;
+}
+
+/* Gaya Tajuk Utama */
+.section-title {
+  font-size: 50px;
+  font-family: 'Garamond';
+  font-style: italic;
+  font-weight: normal;
+  line-height: 1.1;
+  margin-bottom: 40px;
+  color: #1a1a1a;
+
+}
+
+/* Tetapan Utama Jadual */
+.masonry-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed; /* Memastikan ketiga-tiga tiang mempunyai lebar yang ADIL & SAMA */
+}
+
+/* Tetapan Setiap Tiang (Kolum) */
+.masonry-column {
+  width: 33.33%; /* Membahagi skrin kepada 3 bahagian sama rata */
+  padding: 0 15px; /* Jarak (gap) antara tiang kiri, tengah, dan kanan */
+  vertical-align: top; /* Memastikan semua kad bermula rapat dari atas */
+  box-sizing: border-box;
+}
+
+/* Gaya Kad (Gambar + Teks) */
+.gallery-card {
+  width: 100%;
+  margin-bottom: 30px; /* Jarak antara kad atas dan kad bawah di dalam tiang yang sama */
+  background-color: #ffffff;
+}
+
+/* Kotak Bingkai Gambar */
+.card-image-box {
+  width: 100%;
+  background-color: #eef1f4; /* Warna kelabu lembut sebagai placeholder */
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+/* 💡 KUNCI STRUKTUR MASONRY: Membezakan ketinggian kotak secara rawak/selang-seli */
+.img-short { height: 180px; }
+.img-medium { height: 230px; }
+.img-tall { height: 280px; }
+.img-extra-tall { height: 340px; }
+
+/* Memastikan gambar masuk ngam-ngam seperti teknik sebelum ini */
+.gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Gaya Teks di Bawah Gambar */
+.card-text {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #444444;
+  margin: 0;
+  padding: 0 5px;
+}
+/* Gabungkan tetapan asas yang dikongsi bersama */
+.site-footer {
+  width: 100% !important;
+  background-color: #000000 !important; /* Warna hitam pekat */
+  color: #ffffff !important;            /* Tulisan warna putih */
+  padding: 40px 0 0 0 !important;
+  margin-top: 50px !important;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+  display: block !important;
+}
+
+/* 2. Format balik jadual footer supaya tidak mengikut jadual biodata di atas */
+.footer-top-table, 
+.footer-bottom-table {
+  width: 100% !important;
+  max-width: 1100px !important;        /* Kandungan tidak terlalu rapat ke tepi */
+  margin: 0 auto !important;           /* Paksa jadual duduk di tengah skrin */
+  border-collapse: collapse !important;
+  table-layout: auto !important;       /* RESET: Supaya kolum tidak tersekat */
+  border: none !important;             /* Buang border hitam */
+}
+
+/* 3. Bersihkan petak-petak (td) di dalam footer */
+.site-footer td {
+  border: none !important;             /* Padam border kotak jadual biodata */
+  background: transparent !important;  /* Buang warna latar belakang krim */
+  padding: 20px !important;
+  vertical-align: top !important;
+}
+
+/* 4. Bahagikan 3 kolum footer sama rata */
+.footer-col {
+  width: 33.33% !important;
+}
+
+.footer-col h3 {
+  font-size: 18px !important;
+  margin-bottom: 15px !important;
+  color: #ffffff !important;
+}
+
+.footer-col p {
+  font-size: 14px !important;
+  line-height: 1.6 !important;
+  color: #cccccc !important;
+}
+
+/* 5. Gaya pautan (Links) dalam footer */
+.footer-links {
+  list-style: none !important;         /* Buang simbol bullet point */
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.footer-links li {
+  margin-bottom: 10px !important;
+}
+
+.footer-links a {
+  color: #ffffff !important;
+  text-decoration: none !important;    /* Buang garis bawah teks */
+  font-size: 14px !important;
+}
+
+.footer-links a:hover {
+  text-decoration: underline !important;
+}
+
+/* 6. Bar hitam paling bawah (Copyright) */
+.footer-bottom {
+  background-color: #111111 !important; /* Hitam gelap sedikit */
+  padding: 20px 0 !important;
+  margin-top: 30px !important;
+  border-top: 1px solid #222 !important;
+}
+
+.copyright-text {
+  text-align: left !important;
+  font-size: 13px !important;
+  color: #888888 !important;
+}
+
+.updated-text {
+  text-align: right !important;
+  font-size: 13px !important;
+  color: #888888 !important;
+}
+/*FAMILY CONTAINER*/
+.main-section {
+  text-align: center;
+  margin-top: 30px;
+  padding: 20px;
+  font-family: sans-serif;
+}
+
+/* Gaya untuk Tajuk Utama */
+.section-title {
+  font-size: 45px;
+  margin-bottom: 20px;
+}
+
+/* KUNCI UTAMA: Membina Grid 3 Kolum */
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Paksa buat 3 kolum sama rata */
+  gap: 40px; /* Jarak antara item */
+  max-width: 900px; /* Hadkan lebar supaya tak kembang sangat */
+  margin: 0 auto; /* Letakkan grid di tengah-tengah skrin */
+}
+
+/* Gaya untuk setiap kotak item */
+.grid-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Teks dan bulatan duduk center */
+  text-align: center;
+}
+
+/* Gaya untuk Bulatan Abu-abu */
+.circle {
+  width: 150px;
+  height: 150px;
+  background-color: #420505;
+  border-radius: 50%; /* Buat petak jadi bulat */
+  margin-bottom: 15px; /* Jarak antara bulatan dan teks bawahnya */
+}
+
+/* Gaya untuk Teks */
+.item-text {
+  font-size: 16px;
+  color: #640606;
+  margin: 0;
+  line-height: 1.4;
+}
+/* Gaya untuk Gambar berbentuk Bulatan */
+.circle-image {
+  width: 120px;       /* Set lebar gambar */
+  height: 120px;      /* Set tinggi gambar (mesti sama dengan lebar) */
+  border-radius: 50%; /* Potong bucu gambar jadi bulat sempurna */
+  object-fit: cover;  /* Kunci utama: supaya gambar tidak herot/penyet */
+  margin-bottom: 15px; 
+  background-color: #eee; /* Sebagai standby jika gambar lambat loading */
+}
+
+.hero-simple {
+  display: flex;          /* Susun gambar dan teks bersebelahan */
+  align-items: center;    /* Buat teks duduk tengah-tengah tinggi gambar */
+  justify-content: center;/* Letakkan keseluruhan kandungan di tengah skrin */
+  gap: 50px;              /* Jarakkan gambar dengan teks supaya tak rapat sangat */
+  padding: 120px 20px;
+  background-color: #f6ebd9; 
+  font-family: 'Georgia', serif;
+}
+
+.hero-img-simple {
+  width: 45%;             /* Gambar ambil hampir separuh ruang skrin */
+  max-width: 500px;
+  border-radius: 20px;    /* Kekalkan bucu melengkung yang cantik */
+}
+
+.hero-text-simple {
+  width: 45%; 
+  font-family: 'Brush Script MT', serif;            
+}
+
+.team-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse; /* Satukan garisan border supaya tak bertindih */
+  background-color: #f5efe6;
+  margin-top: 100px;
+  font-family: Arial, sans-serif;
+  border-top: 1px solid #000;
+  border-bottom: 1px solid #000;
+}
+
+/* Berikan garisan hitam pada setiap petak jadual */
+.team-table td {
+  border: 1px solid #000;
+  vertical-align: top; /* Pastikan kandungan teks bermula dari atas petak */
+}
+
+/* Gaya Sisi Kiri (TEAM) */
+.table-left-panel {
+  width: 20%;
+  padding: 0;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+.table-left-panel .small-tag {
+  padding: 15px;
+  font-size: 12px;
+  font-weight: bold;
+  border-bottom: 1px solid #000;
+}
+.table-left-panel .large-title {
+  font-size: 3.5rem;
+  font-weight: bold;
+  padding: 40px 20px;
+}
+
+/* Gaya Gambar */
+.table-image-box {
+  width: 26.6%; /* Bahagi baki 80% kepada 3 kolum */
+  padding: 20px;
+  text-align: center;
+}
+.table-image-box img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Gaya Info Nama & Jawatan */
+.table-info {
+  padding: 10px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.table-info.role {
+  color: #555;
+}
+
+/* Gaya Deskripsi */
+.table-desc {
+  padding: 20px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #444;
+}
+/* Gabungkan gaya Jadual Family dan Jadual Friends supaya rupa mereka sama */
+.team-table, .friends-table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  background-color: #f5efe6;
+  font-family: Arial, sans-serif;
+  border-top: 1px solid #000;
+  border-bottom: 1px solid #000;
+}
+
+.family-table {
+  margin-top: 20px; 
+}
+
+/* Pastikan semua petak (td) dalam kedua-dua jadual ada border hitam */
+.team-table td, .family-table td {
+  border: 1px solid #000;
+  vertical-align: top;
+}
+/* Kontena Utama Header */
+.section-divider-header {
+  display: flex;
+  flex-direction: column;   /* Susun sub-text atas, main-heading bawah */
+  justify-content: center;  /* Paksa semua teks duduk tengah-tengah kotak secara menegak */
+  align-items: center;     
+  height: 200px; 
+  padding: 0 20px;
+  background-color: #6a1717; 
+  font-family: Arial, sans-serif;
+  text-transform: uppercase;
+  margin-bottom: 0;
+}
+
+/* Tulisan Kecil (EXPLORE) */
+.section-divider-header .small-sub {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: #dadd82;
+  margin-bottom: 0 0 8px 0;
+}
+
+/* Tajuk Utama (LET'S GET TO KNOW MORE) */
+.section-divider-header .main-heading {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #d4c4b5;
+  margin: 0;
+}
+.video-section-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;       /* Ketengahkan elemen secara melintang (kiri-kanan) */
+    justify-content: center;    /* Ketengahkan secara menegak jika ada ruang */
+    width: 100%;
+    max-width: 900px;           /* Lebar maksimum kawasan kandungan */
+    margin: 60px auto;          /* Jarak atas-bawah, auto untuk ketengahkan kotak di skrin */
+    padding: 0 20px;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+  }
+  .video-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 700px;           
+    border: 1px solid #000;     
+    background-color: #eaeaea;  
+    overflow: hidden;
+  }
+
+  
+  .video-wrapper video,
+  .video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;          
+  }
+
+  
+  .video-description {
+    margin-top: 20px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #555;
+    text-align: center;         
+    max-width: 600px;           
+  }
+  
+        body {
+            font-family: Arial, sans-serif;
+            margin-top: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+        }
+        
+        .header {
+            background-color: #cccccc;
+            padding: 30px;
+            text-align: left;
+            margin-top: 50x;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        .header p {
+            margin: 5px 0 0 0;
+            color: #6a0707;
+        }
+
+        table {
+            width: 80%;
+            margin: 40px auto;
+            border-collapse: collapse; 
+        }
+        td {
+            padding: 40px 20px;
+            vertical-align: top;
+            width: 50%; 
+        }
+
+        .butang-baca {
+            background-color: #555555;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+.nav-destinasi {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 25px; font-family: sans-serif; font-size: 14px;
+}
+.menu-kiri span { margin-right: 15px; color: #666; cursor: pointer; }
+.menu-kiri .aktif { font-weight: bold; color: #000; }
+.butang-explore { 
+    color: #000; text-decoration: none; border: 1px solid #ccc; 
+    padding: 8px 16px; border-radius: 20px; font-weight: 500;
+}
+.jadual-destinasi { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.jadual-destinasi td { width: 25%; padding: 10px; vertical-align: top; }
+
+.kad-info h3 { font-family: sans-serif; font-size: 15px; margin: 0 0 4px 0; color: #000; }
+.kad-info p { font-family: sans-serif; font-size: 13px; margin: 0; color: #666; }
+
+.kad-gambar { 
+    background: #ccc; 
+    width: 100%; 
+    height: 280px; 
+    border-radius: 16px; 
+    margin-bottom: 12px; 
+    overflow: hidden; 
+}
+.kad-gambar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    display: block;
+}
